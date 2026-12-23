@@ -1,0 +1,17 @@
+simulator lang=spectre
+global 0
+ahdl_include "../nbox_ts.va"
+
+VNA (ena 0) vsource dc=-0.7
+VK  (ek 0)  vsource dc=0.7
+IIN (0 n1) isource type=pwl wave=[0n 0 2000n 0 2001n 1.2e-05 2050n 1.2e-05 2051n 0 2100n 0 2101n 1.2e-05 2150n 1.2e-05 2151n 0 6000n 0  \
+        6001n 1.2e-05 6050n 1.2e-05 6051n 0 6500n 0 6501n 1.2e-05 6550n 1.2e-05 6551n 0 9450n 0 ]
+C1  (n1 0) capacitor c=1e-10
+X1  (n1 ena) nbox_ts
+RL2 (n1 n2) resistor r=5000
+C2  (n2 0) capacitor c=3e-11
+X2  (ek n2) nbox_ts
+
+opts options reltol=1e-4 vabstol=1e-7 iabstol=1e-13 gmin=1e-15
+tran1 tran stop=9000n maxstep=1n errpreset=conservative
+save n1 n2  X1:p X2:p

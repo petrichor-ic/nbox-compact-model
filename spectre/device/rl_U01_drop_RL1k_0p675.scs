@@ -1,0 +1,8 @@
+simulator lang=spectre
+global 0
+ahdl_include "../nbox_ts.va"
+Vs (src 0) vsource type=pwl wave=[0 0.0001 2e-09 1.2001 3e-08 1.2001 3.2e-08 0.6751 2.97e-07 0.6751 2.99e-07 0.0001 3e-07 0.0001]
+RL (src d) resistor r=1000
+X1 (d 0) nbox_ts
+tran1 tran stop=3e-07 maxstep=0.1n
+save d X1:p

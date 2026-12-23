@@ -1,0 +1,23 @@
+`include "constants.vams"
+`include "disciplines.vams"
+module glink(p, q);
+  inout p, q;
+  electrical p, q, un;
+  parameter real r = 50e3 from (0:inf);
+  parameter real cs = 10e-12 from (0:inf);
+  parameter real tc = 2e-6 from [0:inf);
+  parameter real tcr = 10e-9 from (0:inf);
+  parameter real u0 = 0.0;
+  real g, i;
+  integer brk;
+  analog begin
+    @(timer(tc)) brk = 1;
+    @(timer(tc + tcr)) brk = 2;
+    if ($abstime <= tc) g = 0.0;
+    else if ($abstime >= tc + tcr) g = 1.0;
+    else g = ($abstime - tc) / tcr;
+    i = g * (V(p, q) - V(un)) / r;
+    I(p, q) <+ i;
+    V(un) <+ idt(i / cs, u0);
+  end
+endmodule
